@@ -101,7 +101,7 @@ fix merges, and the CHANGELOG entry of the fix names its ID.
 
 ### K10 · `capped_final_time` mirrors a time-grid rule that GeometricSolutions 0.7.3 replaced.
 
-- **location:** `src/study.jl`, `capped_final_time`
+- **location:** `src/study.jl:45`
 - **evidence:** The function rebuilds the grid as the range `tbeg:step:tend`, which is how
   GeometricSolutions 0.7.0 built a `TimeSeries`. GeometricSolutions 0.7.3 builds it as
   `range(tbegin; step = Δt, length = n + 1)`, with `n` from `GeometricEquations.ntimesteps`, so

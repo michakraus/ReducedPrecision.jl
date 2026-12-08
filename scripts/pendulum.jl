@@ -2,7 +2,7 @@
 #
 # Same pipeline as the harmonic oscillator, using the partitioned (PODE) form. The pendulum
 # has no closed-form solution, so the solution error is measured against a high-precision
-# Float64 reference computed with the high-order symplectic Gauss(8) method on the same grid.
+# Float64 reference computed with the high-order symplectic Gauss(8) method at the same Δt.
 
 using ReducedPrecision
 using GeometricBase: ntime
