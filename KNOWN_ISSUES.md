@@ -98,3 +98,15 @@ fix merges, and the CHANGELOG entry of the fix names its ID.
   in an environment resolved at these floors answers it.
 - **kind:** not verified
 - **found:** 2026-10-08
+
+### K10 · `capped_final_time` mirrors a time-grid rule that GeometricSolutions 0.7.3 replaced.
+
+- **location:** `src/study.jl:45`
+- **evidence:** The function rebuilds the grid as the range `tbeg:step:tend`, which is how
+  GeometricSolutions 0.7.0 built a `TimeSeries`. GeometricSolutions 0.7.3 builds it as
+  `range(tbegin; step = Δt, length = n + 1)`, with `n` from `GeometricEquations.ntimesteps`, so
+  the Float16 grid at `Δt = 0.1`, `t ≤ 1000` has 10 002 steps, not 10 000. The saturation onsets in
+  its docstring table were measured on the old rule and were not re-measured on the new one. The
+  sweep does not depend on the function: `integrate_bounded` steps in a local frame.
+- **kind:** not verified
+- **found:** 2026-12-08

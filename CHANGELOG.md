@@ -166,6 +166,17 @@ quotes are re-measured under **Findings** below, on these versions. The floor ra
   precompilation stopped with `Method overwriting is not permitted during Module precompilation`.
   The package's method now takes `BigInt` alone, the one integer type of `Base` that the LLVM path
   of BFloat16s does not construct from, so it adds a method on both paths and overwrites none.
+- **`scripts/harmonic_oscillator.jl` and `scripts/pendulum.jl` run again.** GeometricEquations
+  0.21.9 and GeometricSolutions 0.7.3 count the steps of a floating-point time grid in `Float64`
+  from the `T`-typed endpoints and step, where GeometricSolutions 0.7.0 built the grid as the
+  range `tbegin:Δt:tend`. At `Δt = 0.1` and `t ≤ 1000` the Float16 grid now has 10 002 steps of
+  `Float16(0.1)` and the BFloat16 grid 9 990, while the Float64 reference keeps 10 000. The Float16
+  runs were then longer than their reference, and `solution_error` stopped with `solution and
+  reference have different lengths`; the two Figures jobs and the Documenter job failed on it. Each
+  script now computes its reference over the longest grid of the sweep, at the same Float64 `Δt`,
+  and `solution_error` compares each run with the leading part of it, as before. The two
+  scripts run with GeometricSolutions 0.7.4 and GeometricEquations 0.21.9. Their figures are not
+  re-measured: the half-precision panels now end after 10 002 and 9 990 steps.
 
 ### Documentation
 - **The Documentation workflow generates the figures.** The docs link the figures that the
