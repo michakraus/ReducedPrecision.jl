@@ -6,6 +6,7 @@
 # exact solution, so the solution error is measured against the analytic reference.
 
 using ReducedPrecision
+using GeometricBase: ntime
 using GeometricProblems.HarmonicOscillator: podeproblem, hamiltonian, exact_solution
 import GeometricProblems.HarmonicOscillator as HO
 
@@ -20,9 +21,9 @@ const t₁ = nt * Δt
 
 # Partitioned form at precision T, with initial conditions *and* time all in T. GeometricProblems has
 # no `podeproblem(::Type{T})` precision constructor, so the T-typed initial conditions are built here
-# from the module defaults.
-function make_problem(::Type{T}) where {T}
-    podeproblem(T.(HO.q₀), T.(HO.p₀); timespan = (T(t₀), T(t₁)), timestep = T(Δt))
+# from the module defaults. `n` sets the horizon `t₀ + n·Δt`; the sweep uses `n = nt`.
+function make_problem(::Type{T}; n = nt) where {T}
+    podeproblem(T.(HO.q₀), T.(HO.p₀); timespan = (T(t₀), T(t₀ + n * Δt)), timestep = T(Δt))
 end
 
 # Run the study and write its figures to `plotdir`.
@@ -33,7 +34,11 @@ function run_experiment(; plotdir = normpath(joinpath(@__DIR__, "..", "plots")))
     verify_precision(runs)
 
     # --- reference & plots ------------------------------------------------------------
-    reference = exact_solution(make_problem(Float64))
+    # The reference spans the longest grid of the sweep. A grid takes as many steps of the rounded
+    # `T(Δt)` as fill `[T(t₀), T(t₁)]` (GeometricSolutions ≥ 0.7.3): 10_002 in Float16 and 9_990 in
+    # BFloat16. `solution_error` compares each run with the leading part of the reference.
+    nref = maximum(ntime(run.sol) for run in runs if run.sol !== nothing)
+    reference = exact_solution(make_problem(Float64; n = nref))
 
     plot_energy_error(runs, hamiltonian;
         path = joinpath(plotdir, "harmonic_oscillator_energy_error_dt_$(Δt).png"),

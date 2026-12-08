@@ -5,6 +5,7 @@
 # Float64 reference computed with the high-order symplectic Gauss(8) method on the same grid.
 
 using ReducedPrecision
+using GeometricBase: ntime
 using GeometricIntegrators: Gauss, integrate
 using GeometricProblems.Pendulum: podeproblem, hamiltonian
 import GeometricProblems.Pendulum as PD
@@ -17,9 +18,10 @@ const nt = 10_000
 const t₁ = nt * Δt
 
 # GeometricProblems has no `podeproblem(::Type{T})` precision constructor, so the T-typed initial
-# conditions are built here from the module defaults.
-function make_problem(::Type{T}) where {T}
-    podeproblem(T.(PD.q₀), T.(PD.p₀); timespan = (T(t₀), T(t₁)), timestep = T(Δt))
+# conditions are built here from the module defaults. `n` sets the horizon `t₀ + n·Δt`; the sweep
+# uses `n = nt`.
+function make_problem(::Type{T}; n = nt) where {T}
+    podeproblem(T.(PD.q₀), T.(PD.p₀); timespan = (T(t₀), T(t₀ + n * Δt)), timestep = T(Δt))
 end
 
 # Run the study and write its figures to `plotdir`.
@@ -28,8 +30,10 @@ function run_experiment(; plotdir = normpath(joinpath(@__DIR__, "..", "plots")))
 
     verify_precision(runs)
 
-    # high-precision reference (Float64, high-order symplectic, same time grid)
-    reference = integrate(make_problem(Float64), Gauss(8))
+    # High-precision reference (Float64, high-order symplectic, same Δt) over the longest grid of
+    # the sweep: Float16 takes 10_002 steps to fill t ≤ 1000; see harmonic_oscillator.jl.
+    nref = maximum(ntime(run.sol) for run in runs if run.sol !== nothing)
+    reference = integrate(make_problem(Float64; n = nref), Gauss(8))
 
     plot_energy_error(runs, hamiltonian;
         path = joinpath(plotdir, "pendulum_energy_error_dt_$(Δt).png"),
