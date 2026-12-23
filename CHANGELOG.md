@@ -223,6 +223,12 @@ quotes are re-measured under **Findings** below, on these versions. The floor ra
   `NaNMath` and `SimpleSolvers` are removed, so the tests resolve against the root `Project.toml`'s
   bounds only. The old `SimpleSolvers = "0.12.1, 0.13"` hid that the root also admits 0.14; the
   suite now runs on what the package claims. Test-only bounds (`Aqua`, `SafeTestsets`) stay.
+- **ExplicitImports runs in `test/quality/explicit_imports.jl`.** `test_explicit_imports` checks
+  stale imports, owner imports, public explicit imports, public qualified accesses and
+  self-qualified accesses in the `core` group, with `no_implicit_imports = false` and ignore lists
+  for non-public upstream names (`GeometricIntegratorsBase`, `RungeKutta`, `NaNMath`).
+  `src/ReducedPrecision.jl` imports `eachstage` from its owner `RungeKutta` instead of
+  `GeometricIntegrators.Integrators`.
 
 ### Repository hygiene
 - **`.gitignore` ignores the whole `plots/` directory**, not only `plots/*.pdf` and `plots/*.png`,
