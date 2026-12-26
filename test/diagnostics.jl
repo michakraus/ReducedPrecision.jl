@@ -1,8 +1,7 @@
 using ReducedPrecision
 using Test
 
-using GeometricProblems.HarmonicOscillator: podeproblem, hamiltonian, exact_solution
-import GeometricProblems.HarmonicOscillator as HO
+using GeometricProblems.HarmonicOscillator: hamiltonian, exact_solution
 
 include("helpers/problems.jl")
 
