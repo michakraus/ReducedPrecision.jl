@@ -7,8 +7,7 @@ using GeometricIntegratorsBase: ExplicitEuler, GeometricIntegrator, default_opti
                                 initmethod
 import GeometricIntegratorsBase
 import SimpleSolvers
-using GeometricProblems.HarmonicOscillator: podeproblem, odeproblem
-import GeometricProblems.HarmonicOscillator as HO
+using GeometricProblems.HarmonicOscillator: odeproblem
 
 include("helpers/problems.jl")
 
