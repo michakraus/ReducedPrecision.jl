@@ -38,9 +38,10 @@ import GeometricIntegratorsBase: initmethod, isimplicit
 using GeometricSolutions
 using GeometricBase
 using GeometricEquations: parameters, GeometricProblem, PODEProblem, HODEProblem
-using GeometricIntegrators.Integrators: IPRK, eachstage
+using GeometricIntegrators.Integrators: IPRK
 using SimpleSolvers: DogLeg, Newton, StrongWolfe, Backtracking
-using RungeKutta: Tableau, PartitionedTableau, SymplecticPartitionedTableau, TableauGauss
+using RungeKutta: Tableau, PartitionedTableau, SymplecticPartitionedTableau, TableauGauss,
+                  eachstage
 using CairoMakie
 
 export BFloat16
