@@ -1,0 +1,1 @@
+- **Compat-only bump: `GeometricIntegrators` `[compat]` now accepts `0.20` alongside `0.19`, and `RungeKutta` accepts `0.7` alongside `0.6.4`.** No code or behaviour changes.
